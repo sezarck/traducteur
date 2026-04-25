@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JamesTraductor Web</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>JamesTraductor Web</h1>
+      <p>Site web de traduction <i>dev par ngnimpéa james:+237 679 06 13 58</i></p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="translate">Traduction</button>
+      <button class="tab" data-tab="history">Historique</button>
+      <button class="tab" data-tab="favorites">Favoris</button>
+    </nav>
+
+    <section id="translate" class="panel active">
+      <div class="card">
+        <h2>Traduire du texte</h2>
+
+        <div class="grid">
+          <label>
+            Langue source
+            <select id="fromLang"></select>
+          </label>
+          <label>
+            Langue cible
+            <select id="toLang"></select>
+          </label>
+        </div>
+
+        <label>
+          Texte
+          <textarea id="sourceText" placeholder="Entrez votre texte..."></textarea>
+        </label>
+
+        <div class="upload-wrap">
+          <input id="fileInput" type="file" accept=".pdf,.docx,.doc,image/*,.txt" hidden />
+          <button id="uploadBtn">
+            <span class="btn-label">Inserer un fichier (PDF, DOCX, Image, TXT)</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <small id="uploadInfo">Le texte extrait sera place dans la zone de texte.</small>
+        </div>
+
+        <div class="actions">
+          <button id="translateBtn" class="primary">
+            <span class="btn-label">Traduire</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="speakBtn">
+            <span class="btn-label">Lire</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="favoriteBtn">Ajouter favori</button>
+        </div>
+
+        <div class="result">
+          <h3>Traduction</h3>
+          <p id="translatedText">Aucune traduction pour le moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Historique</h2>
+          <button id="clearHistoryBtn">Vider</button>
+        </div>
+        <div id="historyList" class="list"></div>
+      </div>
+    </section>
+
+    <section id="favorites" class="panel">
+      <div class="card">
+        <h2>Favoris</h2>
+        <div id="favoritesList" class="list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
